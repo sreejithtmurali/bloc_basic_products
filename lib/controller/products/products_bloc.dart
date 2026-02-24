@@ -8,21 +8,18 @@ part 'products_event.dart';
 part 'products_state.dart';
 
 class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
-  ProductsBloc() : super(ProductsInitial(plist: [], isloading: false)) {
+  ProductsBloc() : super(ProductsState.initial()) {
     Apiservice apiservice = Apiservice();
 
     on<Fetch>((event, emit) async {
-      emit(ProductsState(plist: state.plist, isloading: true,Errmsg: null));
+      emit(state.copyWith(isloading: true));
       try {
         var newplist = await apiservice.fetchproduct()??[];
-        emit(ProductsState(plist: newplist, isloading: false,Errmsg: null));
+        // emit(ProductsState(plist: newplist, isloading: false,Errmsg: null));
+        emit(state.copyWith(plist: newplist, isloading: false,ErrMsg:null));
       } catch (e) {
         emit(
-          ProductsState(
-            plist: state.plist,
-            isloading: false,
-            Errmsg: "Error Fetching Products",
-          ),
+         state.copyWith(isloading: false,ErrMsg: e.toString())
         );
       }
     });

@@ -37,6 +37,7 @@ dependencies:
   flutter_bloc: ^9.1.1
   dio: ^5.9.1
   logger: ^2.6.2
+  equatable: ^2.0.8
 
 dev_dependencies:
   flutter_test:
